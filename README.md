@@ -68,7 +68,7 @@ The layout was kept largely unchanged for Project 3.
 
 **Project 3 published application:** https://musicexplorerenhanced.netlify.app/
 
-**Project 3 video presentation:** To be added after recording.
+**Project 3 video presentation:** https://video.laurea.fi/media/Project3_Ji%20Choi/0_jk2gb39z
 
 **Original Project 2a application:** https://cerulean-khapse-5cde21.netlify.app/
 
