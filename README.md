@@ -1,250 +1,246 @@
-# Project 2a & 3: Music Explorer
+# Project 3: Music Explorer (Building on project 2a)
 
+**Author:** Ji Choi  
 
-
-**Author(s):** Ji Choi
-
-## Project plan
-
-- **Project 2a:** AJAX Application Using a Live REST API
-- **Project 3**: JavaScript Application Using External Libraries
-Music Explorer was originally developed for Project 2a to practice retrieving and displaying music information from the Last.fm API.
-For Project 3, I will continue developing the same application by introducing external JavaScript libraries, improving the user experience, and adding more interactive features.
-
-
-## Project 3: Application Enhancement Plan
+## 1. Project Plan
 
 ### Project Idea
 
-For Project 3, I plan to enhance my existing Music Explorer application rather than build a completely new project.
+Music Explorer is a browser-based application that allows users to discover music artists, explore albums, and view track information.
 
-The original application uses JavaScript and the Last.fm API to retrieve information about artists, albums and songs.
+The application was originally developed for Project 2a using the Last.fm REST API and native JavaScript.
 
-The goal of Project 3 is to explore how external JavaScript libraries can simplify development and improve the application's appearance and functionality.
+For Project 3, I decided to improve the same application by introducing external JavaScript libraries, mainly Axios and jQuery.
 
-I would also like to make the application more visually interesting and interactive.
+During development, I also switched from Last.fm to MusicBrainz because Last.fm started requiring a Pro subscription for the API methods used in my application.
 
+**Artist images:** Artist photographs are not currently displayed in the application. After switching from Last.fm to MusicBrainz, the artist information and album details work, but the artist image area still shows a placeholder. I decided to keep this limitation rather than introduce another API just for artist images.
 
-### Planned Features
+### Main Features
 
-**1. Improved Artist Search with jQuery**
+The application allows users to:
 
-Use jQuery to handle user interactions and update parts of the webpage.
+* Select an artist from a predefined dropdown list.
+* Search for an artist by name.
+* View artist information.
+* Explore albums associated with the selected artist.
+* Select an album to view its track listing.
+* View available album artwork.
+* Open links to additional music information.
+* See loading messages and error notifications.
 
-Explore how jQuery can simplify DOM manipulation compared with native JavaScript.
+JavaScript updates the content dynamically without reloading the entire webpage.
 
+### Project 3 Enhancements
 
-**2. API Requests with Axios**
+For Project 3, I introduced two external JavaScript libraries.
 
-Explore replacing the native JavaScript Fetch API with Axios for retrieving music information through the existing Netlify Function.
+**Axios**
 
-This will allow me to compare two approaches to making asynchronous API requests.
+I replaced the original `fetch()` requests with Axios to retrieve music information through the Netlify Function.
 
+This allowed me to practice another way of making asynchronous API requests.
 
-**3. Improved Notifications with SweetAlert2**
+**jQuery**
 
-Use SweetAlert2 to display more attractive messages when searches fail or information is unavailable.
+I used jQuery to handle the featured artist dropdown event and added a fade-in animation when album cards appear.
 
+These changes helped me understand how external libraries can simplify common JavaScript tasks.
 
-**4. Interactive Effects**
+I intentionally kept the overall application design and functionality similar to Project 2a so I could focus on learning the libraries.
 
-Use jQuery animations to improve how artist information and album results appear on the page.
+## 2. Wireframe
 
+The original wireframe was used as the basis for both projects.
 
-**5. Improved Visual Design**
+The application contains three main sections:
 
-Enhance the existing layout, colors and album cards to create a more engaging music discovery experience.
+1. Artist Search
+2. Artist Information
+3. Albums and Songs
 
+The layout was kept largely unchanged for Project 3.
 
-### External JavaScript Libraries
 
-The following libraries are planned for Project 3:
+## 3. Web Links
 
-* **jQuery:** DOM manipulation, event handling and animations.
-* **Axios:** AJAX requests to retrieve music information.
-* **SweetAlert2:** Interactive notifications and error messages.
+**Project 3 GitHub repository:** https://github.com/JiC-Lau/project3
 
-The application will continue using HTML, CSS, JavaScript, JSON, the Last.fm REST API and Netlify Functions.
+**Project 3 published application:** https://musicexplorerenhanced.netlify.app/
 
+**Project 3 video presentation:** To be added after recording.
 
-### Expected Learning Outcomes
+**Original Project 2a application:** https://cerulean-khapse-5cde21.netlify.app/
 
-Through this project, I aim to:
+**Original Project 2a video:** https://video.laurea.fi/media/Project2a_Ji+Choi/0_fvglirao
 
-* Understand how external JavaScript libraries work.
-* Learn how to include libraries in an existing application.
-* Compare native JavaScript with jQuery.
-* Practice making AJAX requests using Axios.
-* Improve the user experience through animations and notifications.
-* Gain more confidence in reading, modifying and troubleshooting JavaScript code.
 
+## 4. About the Application
 
-## Development from Project 2a to Project 3
+Music Explorer retrieves information from the MusicBrainz REST API.
 
-Project 3 builds on the application developed for Project 2a.
+When a user selects or searches for an artist, the application sends a request through a Netlify Function.
 
-### Project 2a
+The function retrieves information from MusicBrainz and returns JSON data to the browser.
 
-The original project focused on:
+JavaScript processes the response and updates the webpage dynamically.
 
-* Retrieving data from a live REST API using `fetch()`.
-* Processing JSON responses.
-* Displaying artist information, albums and tracks.
-* Creating HTML elements dynamically.
-* Handling user interactions with native JavaScript.
-* Using a Netlify Function to access the Last.fm API.
+Album cards are created using DOM manipulation. Users can click an album to retrieve and display its track listing.
 
-### Project 3
+The application uses the Cover Art Archive for available album artwork.
 
-The enhanced version will focus on:
 
-* Introducing external JavaScript libraries.
-* Using jQuery for selected DOM interactions and animations.
-* Using Axios for API requests.
-* Improving user feedback through SweetAlert2.
-* Enhancing the visual design and user experience.
+## 5. Technologies
 
-The main purpose is to understand how JavaScript libraries can be integrated into an existing application and how they compare with native JavaScript.
+**HTML5:** Provides the structure of the webpage.
 
+**CSS3:** Controls the layout, colors and responsive design.
 
+**JavaScript:** Handles application logic, user interactions and dynamic content.
 
-===================================================================================
+**Axios:** Makes asynchronous HTTP requests to the Netlify Function.
 
-### Project idea
+**jQuery:** Handles selected user events and provides fade-in animations.
 
-Music Explorer is a web application that allows users to discover information about music artists and their albums.
-The application will use the Last.fm API to retrieve music information from a live server.
-Users will be able to select an artist from a predefined list or search for an artist by name.
-The application will display information about the selected artist, their albums and the songs included in an album, depending on the information available from the API.
+**JSON:** Provides the format for exchanging and processing API data.
 
-### Planned features
+**MusicBrainz API:** Provides artist, album and track information.
 
-The application will include the following features:
-1. Artist Selection - Users can select an artist from a dropdown menu containing predefined artists.
-2. Artist Information - After selecting an artist, the application retrieves and displays available artist information.
-3. Album Information - The application displays albums associated with the selected artist, including album titles, images and other available information.
-4. Track Information - Users can select an album to view its track listing.
-5. Artist Search - Users can enter an artist's name in a search field to find additional artists.
-6. Dynamic Content - JavaScript updates the displayed information without reloading the entire webpage.
+**Netlify Functions:** Handles requests to the external music services.
 
+**GitHub:** Stores the project source code.
 
-### Wireframe / sketch
+**Netlify:** Hosts the published application.
 
-<img width="566" height="530" alt="image" src="https://github.com/user-attachments/assets/b790c2ac-93f4-4da5-bac3-f0e94b16287d" />
 
+## 6. How to Use the Application
 
-## Web links
+1. Open the published Music Explorer website.
+2. Select a featured artist or enter an artist's name.
+3. Click Search if using the text field.
+4. View the artist information and available albums.
+5. Click an album card.
+6. View the album details and track listing.
+7. Select another artist to explore more music.
 
-- **Published application:** (https://cerulean-khapse-5cde21.netlify.app/))
-- **GitHub repository:** (https://github.com/JiC-Lau/project2a)
-- **Project video presentation:** (https://video.laurea.fi/media/Project2a_Ji+Choi/0_fvglirao)
 
-## About the application
+## 7. Running the Application Locally
 
-**[Music Explorer]** is a browser-based application that retrieves music information from the Last.fm API.
-Unlike applications that use static data, Music Explorer retrieves information from a live REST API.
-When a user selects or searches for an artist, JavaScript sends a request to the API.
-The returned JSON data is processed, and the relevant information is displayed dynamically on the webpage.
-The application is intended for users who want to explore music artists and discover their albums.
+1. Clone or download the GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Install the Netlify CLI if needed.
+4. Open the terminal in the project folder.
+5. Run `netlify dev`.
+6. Open the local URL displayed in the terminal.
 
-## Technologies
+The application requires an internet connection.
 
-The project will use the following technologies:
+VS Code Live Server alone cannot execute the Netlify Function.
 
-- HTML - Used to create the structure of the webpage, including search fields, dropdown menus and content sections.
-- CSS - Used to style the application, organize the layout and make the interface responsive.
-- JavaScript - Used to handle user interactions, make API requests, process JSON data and dynamically update the webpage.
-- Fetch API - Used to send asynchronous HTTP requests to the Last.fm API.
-- JSON - Used to process the data returned by the API.
-- DOM Manipulation - Used to create and update HTML elements dynamically based on the retrieved information.
-- Last.fm REST API - Used as the external source of music information.
 
+## 8. Screenshots
 
-## How to use the application
+<img width="851" height="668" alt="image" src="https://github.com/user-attachments/assets/cf365265-78b7-47c0-8faf-f0ea4bec38a0" />
 
-1. Open the published Music Explorer application.
-2. Select an artist from the dropdown menu.
-3. View the artist information and available albums.
-4. Select an album to view its track information.
-5. Alternatively, enter an artist's name in the search field.
-6. Click Search to retrieve information about another artist.
-7. Explore the displayed music information.
 
+## 9. Known Issues and Limitations
 
-## Running the application locally
+The following limitations remain:
 
-the application can be accessed directly through the published Netlify website:
-https://cerulean-khapse-5cde21.netlify.app
+* Some artists or albums do not have artwork available.
+* Some music information may be incomplete.
+* The application requires an internet connection.
+* MusicBrainz has API usage limits, so requests may occasionally be delayed or rejected.
+* The application does not play music. It is designed to explore music information.
 
+## 10. Division of Work
 
-## Screenshots
+This project was completed individually.
 
-<img width="862" height="699" alt="image" src="https://github.com/user-attachments/assets/d5dc79d1-a0a3-422e-a28c-c1fb00ec9b56" />
+## 11. Self-Assessment and Learning Reflection
 
+### What did I succeed in?
 
-## Known issues / limitations
+I successfully enhanced my existing Music Explorer application using external JavaScript libraries.
 
-Possible limitations to investigate include:
+The original application used native JavaScript and the Fetch API. For Project 3, I introduced Axios and jQuery while keeping the main application functionality.
 
-- Some artists or albums may not have images available.
-- Some API responses may contain incomplete information.
-- The application requires an internet connection.
-- API requests may be subject to service limitations.
+I also managed to switch the application from Last.fm to MusicBrainz and publish the updated version through GitHub and Netlify.
 
+### What was challenging?
 
-## Division of work
+The biggest challenge was understanding how to combine different technologies and troubleshoot problems when something did not work.
 
-This project is planned as individual work.
+Although I had practiced JavaScript and libraries in earlier workshops, I still find it difficult to remember the syntax and know exactly how to apply it.
 
-## Self-assessment and learning reflection
+I relied heavily on Microsoft Copilot throughout this project, especially for understanding the code, making changes and troubleshooting.
 
-Reflect on your work and learning process.
+One major challenge was discovering that Last.fm required a Pro subscription for the API requests. I initially thought the problem was related to Netlify or Axios.
 
-- What did I succeed in?
-  
-I managed to build and publish my Music Explorer application using the Last.fm API. The application allows users to search for artists and explore their albums and songs.
-Compared to my first project, this was a step forward because I worked with a live API instead of just storing and managing data in the browser.
+After reviewing the error messages, I learned that the issue came from the API service itself. I then switched to MusicBrainz.
 
-- What was challenging?
+I also encountered problems with GitHub when my local and remote README files conflicted. I needed step-by-step guidance to resolve the merge conflict and successfully upload the updated files.
 
-The biggest challenge was connecting the application to the Last.fm API and deploying it through Netlify.
-Although I had practiced JavaScript in earlier workshops, I still find it difficult to remember the syntax and know how to put everything together.
-I relied heavily on Microsoft Copilot throughout this project, especially when setting up Netlify and handling the API key securely. I needed detailed, step-by-step guidance. When something didn't work, I shared screenshots of the errors and followed Copilot's suggestions to troubleshoot them one by one.
-For example, I learned that a small mistake in a folder name could stop Netlify from recognizing a function.
-I realized that understanding individual JavaScript concepts is different from knowing how to combine them into a working application.
-  
-- What would I improve if I had more time?
+These experiences showed me that building an application involves much more than just writing JavaScript.
 
-I would improve the visual design and add more interactive features, such as filtering albums or displaying more detailed music information.
-I would also like to improve the error messages so users can better understand when information is unavailable.
+### What would I improve if I had more time?
 
-- What did I learn about HTML, CSS, JavaScript and DOM scripting?
+I would like to add more interactive features, such as filtering albums or displaying additional artist information.
 
-I learned how HTML provides the structure, CSS controls the appearance, and JavaScript makes the application interactive.
-More importantly, I learned how JavaScript can retrieve information from an external API using fetch() and async/await, process JSON data, and dynamically display the results using DOM manipulation.
-I also learned how Netlify Functions can be used to keep an API key out of the browser code (but honestly I'm not sure if my API key is now kept confidentially as it kept asking me to upgrade to keep confidential information)
+I would also improve the visual design and make the application more engaging.
 
-- What remained unclear or what would I like to learn more about?
+However, for this assignment, I wanted to keep the changes manageable and focus on understanding Axios and jQuery.
 
-I still need more practice with asynchronous JavaScript, API requests and error handling.
-I also want to better understand how Netlify Functions work and how the frontend communicates with the server.
-While Copilot helped me complete the project, I recognize that I still depend on AI guidance quite a lot. My next goal is to become more independent in writing JavaScript and troubleshooting errors.
-This project reminded me that I don't necessarily need to memorize every JavaScript command, but I do need to understand the logic behind the code and how different parts work together.
+### What did I learn?
 
-- My self-assessed project grade: **xx/10 points**
+I learned that JavaScript libraries provide ready-made functions that can simplify development.
+
+In particular:
+
+* Axios provides an alternative to the native Fetch API for making HTTP requests.
+* jQuery simplifies DOM selection, event handling and animations.
+* JavaScript can process JSON responses and create HTML elements dynamically.
+* Different JavaScript libraries can work together in the same application.
+
+I also learned more about API limitations, Netlify Functions and GitHub version control.
+
+One important lesson was that an error does not always mean the JavaScript code is wrong. Sometimes the problem comes from an external API, deployment settings or the development environment.
+
+### What remained unclear?
+
+I still need more practice with asynchronous JavaScript, API requests and debugging.
+
+I would also like to better understand how Netlify Functions communicate with external services.
+
+Although I completed a working application with Copilot's guidance, I recognize that I am not yet confident enough to build everything independently.
+
+My next goal is to become more comfortable reading, modifying and troubleshooting JavaScript code without needing detailed instructions every time.
+
+### AI Assistance
+
+Microsoft Copilot played a significant role in developing this project.
+
+I used Copilot to understand JavaScript concepts, explore external libraries, modify the existing application and troubleshoot technical problems.
+
+I often needed step-by-step explanations and shared error messages or screenshots to understand what was going wrong.
+
+I tested the application after making changes and used the troubleshooting process as an opportunity to learn.
+
+This project helped me realize that I do not need to memorize every JavaScript command, but I do need to understand the logic and how different parts of the application work together.
+
+### Self-Assessed Grade
 
 If I need to be assessed by independent work (Without using AI), then my grade would be low. However, with the support from AI tool, I was able to build a full working web-application. So if it's okey to use AI, then 10. If not okey, then 7...
 
-## Sources and acknowledgements
+## 12. Sources and Acknowledgements
 
-API Documentation - Last.fm API: https://www.last.fm/api
-Course Materials - Laurea JavaScript course materials and workshop exercises.
-AI Assistance - Microsoft Copilot was used as a learning and development assistant. Copilot supported project planning, understanding JavaScript concepts, developing and reviewing code, and troubleshooting.
+* MusicBrainz API: https://musicbrainz.org/doc/MusicBrainz_API
+* Axios: https://axios-http.com/
+* jQuery: https://jquery.com/
+* Netlify documentation: https://docs.netlify.com/
+* Laurea JavaScript course materials and workshop exercises
+* Microsoft Copilot for development guidance, code explanations and troubleshooting
 
+## 13. License
 
-## License
-
-This project is licensed under the MIT License.
-
-More information about adding a license to a GitHub repository:  
-https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
+This project is licensed under the MIT License, provided that the repository includes the corresponding license file.
