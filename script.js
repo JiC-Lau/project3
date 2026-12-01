@@ -1,755 +1,409 @@
 // ========================================
-
-// Music Explorer - Projects 2a and 3
-
-// JavaScript, Axios and jQuery using the Last.fm API
-
+// Music Explorer - Project 3
+// Axios, jQuery and the MusicBrainz API
 // ========================================
 
 // 1. GET HTML ELEMENTS
-
-// Artist search
-
 const artistForm = document.getElementById("artistForm");
-
 const artistSelect = document.getElementById("artistSelect");
-
 const artistSearch = document.getElementById("artistSearch");
-
+const searchButton = document.getElementById("searchButton");
 const searchMessage = document.getElementById("searchMessage");
 
-// Artist information
-
+const artistInfo = document.getElementById("artistInfo");
 const artistName = document.getElementById("artistName");
-
 const artistImage = document.getElementById("artistImage");
-
 const artistImagePlaceholder = document.getElementById("artistImagePlaceholder");
-
 const artistTags = document.getElementById("artistTags");
-
 const artistDescription = document.getElementById("artistDescription");
-
 const artistLink = document.getElementById("artistLink");
 
-// Album cards
-
 const albumGrid = document.getElementById("albumGrid");
-
 const albumMessage = document.getElementById("albumMessage");
-
-// Selected album details
-
 const selectedAlbumTitle = document.getElementById("selectedAlbumTitle");
-
 const selectedAlbumArtist = document.getElementById("selectedAlbumArtist");
-
 const selectedAlbumInfo = document.getElementById("selectedAlbumInfo");
-
 const selectedAlbumImage = document.getElementById("selectedAlbumImage");
-
 const albumImagePlaceholder = document.getElementById("albumImagePlaceholder");
-
 const trackList = document.getElementById("trackList");
-
 const trackMessage = document.getElementById("trackMessage");
-
 const albumLink = document.getElementById("albumLink");
 
-// Request counters help ignore outdated API responses
-
 let searchId = 0;
-
 let albumRequestId = 0;
 
 // ========================================
-
-// 2. GET DATA FROM NETLIFY FUNCTION WITH AXIOS
-
+// 2. REQUEST DATA WITH AXIOS
 // ========================================
 
-// This function requests data from our Netlify Function.
+async function fetchMusicData(action, parameters) {
+  const response = await axios.get("/.netlify/functions/music", {
+    params: {
+      action: action,
+      ...parameters
+    },
+    timeout: 15000
+  });
 
-// The API key is stored securely in Netlify.
-
-async function fetchMusicData(method, parameters) {
-
- const url = new URL(
-
- "/.netlify/functions/music",
-
- window.location.origin
-
- );
-
- // Add the API method
-
- url.searchParams.set("method", method);
-
- // Add artist or album parameters
-
- for (const key in parameters) {
-
- url.searchParams.set(key, parameters[key]);
-
- }
-
- // Axios sends the GET request and converts the JSON response.
- // response.data contains the object returned by our Netlify Function.
- let response;
-
- try {
- response = await axios.get(url.toString());
- } catch (error) {
- throw new Error("Unable to retrieve music information.");
- }
-
- const data = response.data;
-
- // Check for Last.fm API errors
-
- if (data.error) {
-
- throw new Error(data.message || "Last.fm API error.");
-
- }
-
- return data;
-
+  return response.data;
 }
 
 // ========================================
-
 // 3. HELPER FUNCTIONS
-
 // ========================================
-
-// Find the best available image from Last.fm
-
-function getImage(images) {
-
- if (!Array.isArray(images)) {
-
- return "";
-
- }
-
- const sizes = ["extralarge", "large", "medium", "small"];
-
- for (const size of sizes) {
-
- const image = images.find(function(item) {
-
- return item.size === size && item["#text"];
-
- });
-
- if (image) {
-
- return image["#text"];
-
- }
-
- }
-
- return "";
-
-}
-
-// Display an image or a placeholder
 
 function showImage(imageElement, placeholder, imageUrl) {
+  imageElement.hidden = true;
+  placeholder.hidden = false;
+  imageElement.removeAttribute("src");
 
- imageElement.hidden = true;
+  if (!imageUrl) {
+    return;
+  }
 
- placeholder.hidden = false;
+  imageElement.onload = function() {
+    imageElement.hidden = false;
+    placeholder.hidden = true;
+  };
 
- imageElement.removeAttribute("src");
+  imageElement.onerror = function() {
+    imageElement.hidden = true;
+    placeholder.hidden = false;
+  };
 
- if (imageUrl) {
-
- imageElement.onload = function() {
-
- imageElement.hidden = false;
-
- placeholder.hidden = true;
-
- };
-
- imageElement.onerror = function() {
-
- imageElement.hidden = true;
-
- placeholder.hidden = false;
-
- };
-
- imageElement.src = imageUrl;
-
- }
-
+  imageElement.src = imageUrl;
 }
-
-// Display a Last.fm link
 
 function showLink(linkElement, url) {
+  linkElement.hidden = true;
+  linkElement.removeAttribute("href");
 
- linkElement.hidden = true;
+  if (!url) {
+    return;
+  }
 
- linkElement.removeAttribute("href");
+  try {
+    const link = new URL(url);
 
- if (!url) {
-
- return;
-
- }
-
- try {
-
- const link = new URL(url);
-
- if (link.protocol === "https:" || link.protocol === "http:") {
-
- linkElement.href = link.href;
-
- linkElement.hidden = false;
-
- }
-
- } catch (error) {
-
- console.log("Invalid link:", url);
-
- }
-
+    if (link.protocol === "https:" || link.protocol === "http:") {
+      linkElement.href = link.href;
+      linkElement.hidden = false;
+    }
+  } catch (error) {
+    console.log("Invalid link:", url);
+  }
 }
 
-// Convert seconds into minutes and seconds
+function getCoverArtUrl(releaseGroupId) {
+  if (!releaseGroupId) {
+    return "";
+  }
 
-function formatDuration(seconds) {
-
- const duration = Number(seconds);
-
- if (!Number.isFinite(duration) || duration <= 0) {
-
- return "—";
-
- }
-
- const minutes = Math.floor(duration / 60);
-
- const remainingSeconds = Math.floor(duration % 60);
-
- return minutes + ":" + String(remainingSeconds).padStart(2, "0");
-
+  return "https://coverartarchive.org/release-group/" +
+    encodeURIComponent(releaseGroupId) + "/front-250";
 }
 
-// Remove HTML tags from artist biography
+function formatDuration(milliseconds) {
+  const duration = Number(milliseconds);
 
-function cleanText(html) {
+  if (!Number.isFinite(duration) || duration <= 0) {
+    return "—";
+  }
 
- const temporaryElement = document.createElement("div");
+  const totalSeconds = Math.floor(duration / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
 
- temporaryElement.innerHTML = html || "";
+  return minutes + ":" + String(seconds).padStart(2, "0");
+}
 
- return temporaryElement.textContent.trim();
+function getErrorMessage(error, fallbackMessage) {
+  return error.response?.data?.message ||
+    error.response?.data?.error ||
+    fallbackMessage;
+}
 
+function resetAlbumDetails() {
+  selectedAlbumTitle.textContent = "Select an album";
+  selectedAlbumArtist.textContent = "";
+  selectedAlbumInfo.textContent = "";
+  trackList.textContent = "";
+  trackMessage.textContent = "Select an album to view its tracks.";
+  showImage(selectedAlbumImage, albumImagePlaceholder, "");
+  showLink(albumLink, "");
 }
 
 // ========================================
-
 // 4. DISPLAY ARTIST INFORMATION
-
 // ========================================
 
-async function displayArtist(artist, currentSearchId) {
+function displayArtist(artist) {
+  artistName.textContent = artist.name;
 
- // Request artist information from Last.fm
+  // MusicBrainz provides music metadata but does not provide artist photos.
+  artistImagePlaceholder.innerHTML = "Artist image<br>not provided";
+  showImage(artistImage, artistImagePlaceholder, "");
 
- const data = await fetchMusicData("artist.getinfo", {
+  artistTags.textContent = (artist.genres || []).slice(0, 3).join(" · ");
 
- artist: artist,
+  const facts = [];
 
- autocorrect: "1"
+  if (artist.type) {
+    facts.push("Type: " + artist.type);
+  }
 
- });
+  if (artist.area) {
+    facts.push("Area: " + artist.area);
+  } else if (artist.country) {
+    facts.push("Country: " + artist.country);
+  }
 
- // Ignore outdated responses
+  if (artist.begin) {
+    facts.push("Active from: " + artist.begin);
+  }
 
- if (currentSearchId !== searchId) {
+  if (artist.disambiguation) {
+    facts.push(artist.disambiguation);
+  }
 
- return null;
+  artistDescription.textContent = facts.length > 0
+    ? facts.join(" · ")
+    : "MusicBrainz has limited background information for this artist.";
 
- }
+  showLink(artistLink, artist.url);
 
- const artistData = data.artist;
-
- // Display artist name
-
- artistName.textContent = artistData.name;
-
- // Display artist image
-
- const imageUrl = getImage(artistData.image);
-
- showImage(artistImage, artistImagePlaceholder, imageUrl);
-
- // Display music tags
-
- const tags = artistData.tags?.tag || [];
-
- artistTags.textContent = tags
-
- .slice(0, 3)
-
- .map(function(tag) {
-
- return tag.name;
-
- })
-
- .join(" · ");
-
- // Display biography
-
- const biography = cleanText(artistData.bio?.summary);
-
- artistDescription.textContent =
-
- biography || "No artist description available.";
-
- // Display Last.fm link
-
- showLink(artistLink, artistData.url);
-
- // Return the artist's correct name
-
- return artistData.name;
-
+  // jQuery animation: fade the artist information into view.
+  $(artistInfo).stop(true, true).hide().fadeIn(350);
 }
 
 // ========================================
-
 // 5. DISPLAY ALBUM CARDS
-
 // ========================================
 
-async function displayAlbums(artist, currentSearchId) {
+function addArtworkToCard(card, album) {
+  const image = document.createElement("img");
+  image.src = getCoverArtUrl(album.id);
+  image.alt = "Artwork for " + album.title;
 
- // Request the artist's top albums
+  image.onerror = function() {
+    image.remove();
 
- const data = await fetchMusicData("artist.gettopalbums", {
+    const placeholder = document.createElement("div");
+    placeholder.classList.add("album-art-placeholder");
+    placeholder.textContent = "Album artwork";
+    card.insertBefore(placeholder, card.firstChild);
+  };
 
- artist: artist,
+  card.appendChild(image);
+}
 
- limit: "6",
+function displayAlbums(albums, artist, currentSearchId) {
+  if (currentSearchId !== searchId) {
+    return;
+  }
 
- autocorrect: "1"
+  albumGrid.textContent = "";
 
- });
+  if (!Array.isArray(albums) || albums.length === 0) {
+    albumMessage.textContent = "No albums found.";
+    return;
+  }
 
- if (currentSearchId !== searchId) {
+  albumMessage.textContent = "Showing " + albums.length + " albums.";
 
- return;
+  albums.forEach(function(album, index) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.classList.add("album-card");
 
- }
+    addArtworkToCard(card, album);
 
- // Clear previous album cards
+    const title = document.createElement("h3");
+    title.textContent = album.title;
 
- albumGrid.textContent = "";
+    const description = document.createElement("p");
+    description.textContent = artist.name;
 
- const albums = data.topalbums?.album || [];
+    const releaseDate = document.createElement("span");
+    releaseDate.textContent = album.firstReleaseDate
+      ? "First released " + album.firstReleaseDate
+      : "View album";
 
- if (albums.length === 0) {
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(releaseDate);
 
- albumMessage.textContent = "No albums found.";
+    card.addEventListener("click", function() {
+      document.querySelectorAll(".album-card").forEach(function(item) {
+        item.classList.remove("selected");
+      });
 
- return;
+      card.classList.add("selected");
+      displayAlbumDetails(album, artist.name);
+    });
 
- }
+    albumGrid.appendChild(card);
 
- albumMessage.textContent = "Showing " + albums.length + " albums.";
-
- // Create a card for each album
-
- albums.forEach(function(album, index) {
-
- const card = document.createElement("button");
-
- card.type = "button";
-
- card.classList.add("album-card");
-
- // Album image
-
- const imageUrl = getImage(album.image);
-
- if (imageUrl) {
-
- const image = document.createElement("img");
-
- image.src = imageUrl;
-
- image.alt = "Artwork for " + album.name;
-
- card.appendChild(image);
-
- } else {
-
- const placeholder = document.createElement("div");
-
- placeholder.classList.add("album-art-placeholder");
-
- placeholder.textContent = "Album artwork";
-
- card.appendChild(placeholder);
-
- }
-
- // Album title
-
- const title = document.createElement("h3");
-
- title.textContent = album.name;
-
- // Artist name
-
- const description = document.createElement("p");
-
- description.textContent = artist;
-
- // View album text
-
- const viewText = document.createElement("span");
-
- viewText.textContent = "View album";
-
- // Add content to card
-
- card.appendChild(title);
-
- card.appendChild(description);
-
- card.appendChild(viewText);
-
- // Listen for album clicks
-
- card.addEventListener("click", function() {
-
- // Remove previous selection
-
- document.querySelectorAll(".album-card").forEach(function(item) {
-
- item.classList.remove("selected");
-
- });
-
- // Highlight selected album
-
- card.classList.add("selected");
-
- // Load album information
-
- displayAlbumDetails(artist, album.name);
-
- });
-
- // Add the card, then use jQuery for a simple fade-in effect.
- // The short delay makes the six cards appear one after another.
- $(card).hide();
- albumGrid.appendChild(card);
- $(card).delay(index * 100).fadeIn(400);
-
- });
-
+    // jQuery animation: album cards appear one after another.
+    $(card).hide().delay(index * 100).fadeIn(300);
+  });
 }
 
 // ========================================
-
 // 6. DISPLAY ALBUM DETAILS AND TRACKS
-
 // ========================================
 
-async function displayAlbumDetails(artist, albumName) {
-
- const currentRequestId = ++albumRequestId;
-
- // Show loading message
-
- selectedAlbumTitle.textContent = "Loading album...";
-
- selectedAlbumArtist.textContent = "";
-
- selectedAlbumInfo.textContent = "";
-
- trackList.textContent = "";
-
- trackMessage.textContent = "Loading tracks...";
-
- showImage(selectedAlbumImage, albumImagePlaceholder, "");
-
- showLink(albumLink, "");
-
- try {
-
- // Request album information
-
- const data = await fetchMusicData("album.getinfo", {
-
- artist: artist,
-
- album: albumName,
-
- autocorrect: "1"
-
- });
-
- // Ignore outdated responses
-
- if (currentRequestId !== albumRequestId) {
-
- return;
-
- }
-
- const album = data.album;
-
- // Display album title and artist
-
- selectedAlbumTitle.textContent = album.name;
-
- selectedAlbumArtist.textContent = album.artist;
-
- // Display album image
-
- const imageUrl = getImage(album.image);
-
- showImage(selectedAlbumImage, albumImagePlaceholder, imageUrl);
-
- // Get tracks
-
- const tracks = album.tracks?.track || [];
-
- const trackArray = Array.isArray(tracks) ? tracks : [tracks];
-
- // Display album release date and track count
-
- const releaseDate = album.releasedate?.trim();
-
- selectedAlbumInfo.textContent =
-
- (releaseDate ? "Released " + releaseDate + " · " : "") +
-
- trackArray.length + " tracks";
-
- // Clear previous tracks
-
- trackList.textContent = "";
-
- // Create a table row for each track
-
- trackArray.forEach(function(track, index) {
-
- const row = document.createElement("tr");
-
- const numberCell = document.createElement("td");
-
- const titleCell = document.createElement("td");
-
- const timeCell = document.createElement("td");
-
- numberCell.textContent = index + 1;
-
- titleCell.textContent = track.name;
-
- timeCell.textContent = formatDuration(track.duration);
-
- row.appendChild(numberCell);
-
- row.appendChild(titleCell);
-
- row.appendChild(timeCell);
-
- trackList.appendChild(row);
-
- });
-
- // Show message if no tracks exist
-
- trackMessage.textContent =
-
- trackArray.length > 0 ? "" : "No tracks available.";
-
- // Display Last.fm album link
-
- showLink(albumLink, album.url);
-
- } catch (error) {
-
- if (currentRequestId !== albumRequestId) {
-
- return;
-
- }
-
- selectedAlbumTitle.textContent = albumName;
-
- selectedAlbumArtist.textContent = artist;
-
- selectedAlbumInfo.textContent = "";
-
- trackList.textContent = "";
-
- trackMessage.textContent = "Unable to load album details.";
-
- console.error(error);
-
- }
-
+async function displayAlbumDetails(albumSummary, artist) {
+  const currentRequestId = ++albumRequestId;
+
+  selectedAlbumTitle.textContent = "Loading album...";
+  selectedAlbumArtist.textContent = artist;
+  selectedAlbumInfo.textContent = "";
+  trackList.textContent = "";
+  trackMessage.textContent = "Loading tracks...";
+  showImage(
+    selectedAlbumImage,
+    albumImagePlaceholder,
+    getCoverArtUrl(albumSummary.id)
+  );
+  showLink(albumLink, "");
+
+  try {
+    const album = await fetchMusicData("album", {
+      releaseGroupId: albumSummary.id
+    });
+
+    if (currentRequestId !== albumRequestId) {
+      return;
+    }
+
+    selectedAlbumTitle.textContent = album.title;
+    selectedAlbumArtist.textContent = album.artist || artist;
+    showImage(
+      selectedAlbumImage,
+      albumImagePlaceholder,
+      getCoverArtUrl(album.releaseGroupId)
+    );
+
+    selectedAlbumInfo.textContent =
+      (album.date ? "Released " + album.date + " · " : "") +
+      album.tracks.length + " tracks";
+
+    trackList.textContent = "";
+
+    album.tracks.forEach(function(track, index) {
+      const row = document.createElement("tr");
+      const numberCell = document.createElement("td");
+      const titleCell = document.createElement("td");
+      const timeCell = document.createElement("td");
+
+      numberCell.textContent = track.number || index + 1;
+      titleCell.textContent = track.title;
+      timeCell.textContent = formatDuration(track.length);
+
+      row.appendChild(numberCell);
+      row.appendChild(titleCell);
+      row.appendChild(timeCell);
+      trackList.appendChild(row);
+    });
+
+    trackMessage.textContent = album.tracks.length > 0
+      ? ""
+      : "No tracks available for this release.";
+
+    showLink(albumLink, album.url);
+    $("#albumDetails").stop(true, true).hide().fadeIn(300);
+  } catch (error) {
+    if (currentRequestId !== albumRequestId) {
+      return;
+    }
+
+    selectedAlbumTitle.textContent = albumSummary.title;
+    selectedAlbumArtist.textContent = artist;
+    selectedAlbumInfo.textContent = "";
+    trackList.textContent = "";
+    trackMessage.textContent = getErrorMessage(
+      error,
+      "Unable to load album details."
+    );
+    console.error(error);
+  }
 }
 
 // ========================================
-
 // 7. SEARCH FOR AN ARTIST
-
 // ========================================
 
 async function searchArtist(artist) {
+  const currentSearchId = ++searchId;
+  albumRequestId++;
 
- const currentSearchId = ++searchId;
+  searchMessage.textContent = "Loading artist information...";
+  searchButton.disabled = true;
+  albumGrid.textContent = "";
+  albumMessage.textContent = "";
+  artistName.textContent = "Loading...";
+  artistTags.textContent = "";
+  artistDescription.textContent = "";
+  artistImagePlaceholder.innerHTML = "Artist image<br>when available";
+  showImage(artistImage, artistImagePlaceholder, "");
+  showLink(artistLink, "");
+  resetAlbumDetails();
 
- // Ignore previous album requests
+  try {
+    const data = await fetchMusicData("search", { artist: artist });
 
- albumRequestId++;
+    if (currentSearchId !== searchId) {
+      return;
+    }
 
- // Show loading message
+    displayArtist(data.artist);
+    displayAlbums(data.albums, data.artist, currentSearchId);
+    searchMessage.textContent = "Artist found.";
+  } catch (error) {
+    if (currentSearchId !== searchId) {
+      return;
+    }
 
- searchMessage.textContent = "Loading artist information...";
-
- // Clear previous results
-
- albumGrid.textContent = "";
-
- albumMessage.textContent = "";
-
- artistName.textContent = "Loading...";
-
- artistTags.textContent = "";
-
- artistDescription.textContent = "";
-
- showImage(artistImage, artistImagePlaceholder, "");
-
- showLink(artistLink, "");
-
- selectedAlbumTitle.textContent = "Select an album";
-
- selectedAlbumArtist.textContent = "";
-
- selectedAlbumInfo.textContent = "";
-
- trackList.textContent = "";
-
- trackMessage.textContent = "Select an album to view its tracks.";
-
- showImage(selectedAlbumImage, albumImagePlaceholder, "");
-
- showLink(albumLink, "");
-
- try {
-
- // Get artist information
-
- const actualArtistName = await displayArtist(
-
- artist,
-
- currentSearchId
-
- );
-
- if (currentSearchId !== searchId) {
-
- return;
-
- }
-
- searchMessage.textContent = "Artist found.";
-
- // Get the artist's albums
-
- await displayAlbums(actualArtistName, currentSearchId);
-
- } catch (error) {
-
- if (currentSearchId !== searchId) {
-
- return;
-
- }
-
- searchMessage.textContent = "Unable to find the artist.";
-
- artistName.textContent = "Artist not found";
-
- artistDescription.textContent =
-
- "Please check the artist name and try again.";
-
- albumMessage.textContent = "No albums to display.";
-
- console.error(error);
-
- }
-
+    searchMessage.textContent = getErrorMessage(
+      error,
+      "Unable to find the artist."
+    );
+    artistName.textContent = "Artist not found";
+    artistDescription.textContent = "Please check the artist name and try again.";
+    albumMessage.textContent = "No albums to display.";
+    console.error(error);
+  } finally {
+    if (currentSearchId === searchId) {
+      searchButton.disabled = false;
+    }
+  }
 }
 
 // ========================================
-
 // 8. EVENT LISTENERS
-
 // ========================================
 
-// Search when the form is submitted
-
 artistForm.addEventListener("submit", function(event) {
+  event.preventDefault();
 
- event.preventDefault();
+  const typedArtist = artistSearch.value.trim();
+  const selectedArtist = artistSelect.value;
+  const artist = typedArtist || selectedArtist;
 
- const typedArtist = artistSearch.value.trim();
+  if (artist === "") {
+    searchMessage.textContent =
+      "Please select an artist or enter an artist name.";
+    return;
+  }
 
- const selectedArtist = artistSelect.value;
-
- // Prioritize typed artist name
-
- const artist = typedArtist || selectedArtist;
-
- // Validate input
-
- if (artist === "") {
-
- searchMessage.textContent =
-
- "Please select an artist or enter an artist name.";
-
- return;
-
- }
-
- searchArtist(artist);
-
+  searchArtist(artist);
 });
 
-// Search when an artist is selected from the dropdown.
-// This Project 3 event listener uses jQuery.
-$("#artistSelect").on("change", function() {
- const selectedArtist = $(this).val();
-
- if (selectedArtist !== "") {
- // Clear the search field with jQuery.
- $("#artistSearch").val("");
-
- // Search the selected artist.
- searchArtist(selectedArtist);
- }
+// jQuery event listener for the featured-artist dropdown.
+$(artistSelect).on("change", function() {
+  if (artistSelect.value !== "") {
+    artistSearch.value = "";
+    searchArtist(artistSelect.value);
+  }
 });

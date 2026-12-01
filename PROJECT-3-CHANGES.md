@@ -1,47 +1,22 @@
-# Music Explorer – Simple Project 3 Update
+# Project 3 changes: Last.fm to MusicBrainz
 
-This version keeps the Project 2a design, Last.fm connection, artist search, album cards, and album details.
+## What stayed the same
 
-## External libraries used
+- The original page sections, layout and responsive CSS
+- Featured-artist dropdown and typed artist search
+- Artist overview, six album cards, album details and track listing
+- Netlify Function path: `netlify/functions/music.js`
 
-1. **Axios**
-   - Loaded from a CDN in `index.html`.
-   - Replaces the browser `fetch()` call in `fetchMusicData()`.
-   - Sends requests to the existing Netlify Function.
+## What changed
 
-2. **jQuery**
-   - Loaded from a CDN in `index.html`.
-   - Fades in each album card after a search.
-   - Handles the featured-artist dropdown `change` event.
+1. `index.html` now loads Axios and jQuery before `script.js`.
+2. Last.fm link text was changed to MusicBrainz.
+3. `script.js` uses `axios.get()` instead of `fetch()`.
+4. jQuery handles the featured-artist dropdown and result fade-in animations.
+5. The Netlify Function calls MusicBrainz instead of Last.fm.
+6. Album artwork comes from the Cover Art Archive.
+7. The Last.fm API key and `LASTFM_API_KEY` environment variable are no longer required.
 
-## What was intentionally not added
+## Simple video explanation
 
-- Charts
-- Favourites
-- Recent searches
-- Dark/light theme
-- SweetAlert dialogs
-- Major layout or design changes
-
-## Files changed for Project 3
-
-- `index.html`: added the Axios and jQuery CDN scripts.
-- `script.js`: replaced front-end `fetch()` with `axios.get()`, added album-card fade-ins, and changed one event listener to jQuery.
-
-The existing `style.css` and `netlify/functions/music.js` are kept unchanged.
-
-## Netlify setup
-
-Keep the Last.fm API key in the Netlify environment variable named `LASTFM_API_KEY`. Do not put the key in the source code.
-
-The function must use this exact path:
-
-```text
-netlify/functions/music.js
-```
-
-After pushing the files to GitHub, trigger a new Netlify deployment and test an artist search and an album click.
-
-## Simple explanation for a presentation
-
-> Project 2a used the Fetch API. For Project 3, I loaded Axios and jQuery as external JavaScript libraries. Axios now makes the request to my existing Netlify Function. jQuery adds a small fade-in effect to the album cards and handles the artist dropdown change event. I kept the rest of the application and design the same so I could understand each change.
+> I kept my original Music Explorer design and features. For Project 3, I used Axios to send AJAX requests to a Netlify Function. The function now gets free music metadata from MusicBrainz, so the project does not need a paid Last.fm Pro subscription or an API key. I also used jQuery for the featured-artist change event and for simple fade-in animations. Users can still search for an artist, browse albums and select an album to see its tracks. Album covers come from the Cover Art Archive.

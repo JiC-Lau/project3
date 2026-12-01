@@ -1,10 +1,16 @@
 /* GENERAL STYLES */
 
+
+
+
 * {
 
  box-sizing: border-box;
 
 }
+
+
+
 
 body {
 
@@ -18,6 +24,9 @@ body {
 
 }
 
+
+
+
 .container {
 
  max-width: 1200px;
@@ -28,11 +37,17 @@ body {
 
 }
 
+
+
+
 h1, h2, h3, h4, p {
 
  margin-top: 0;
 
 }
+
+
+
 
 h2 {
 
@@ -42,6 +57,9 @@ h2 {
 
 }
 
+
+
+
 a {
 
  color: #292929;
@@ -50,13 +68,23 @@ a {
 
 }
 
+
+
+
 a:hover {
 
  text-decoration: underline;
 
 }
 
+
+
+
+
 /* HEADER */
+
+
+
 
 header {
 
@@ -68,6 +96,9 @@ header {
 
 }
 
+
+
+
 header h1 {
 
  font-size: 26px;
@@ -76,7 +107,14 @@ header h1 {
 
 }
 
+
+
+
+
 /* SECTION LABELS */
+
+
+
 
 .section-label {
 
@@ -90,6 +128,9 @@ header h1 {
 
 }
 
+
+
+
 .helper-text {
 
  font-size: 12px;
@@ -100,6 +141,9 @@ header h1 {
 
 }
 
+
+
+
 .small-text {
 
  font-size: 12px;
@@ -108,13 +152,23 @@ header h1 {
 
 }
 
+
+
+
+
 /* ARTIST SEARCH */
+
+
+
 
 .search-section {
 
  margin-bottom: 25px;
 
 }
+
+
+
 
 .search-row {
 
@@ -128,6 +182,9 @@ header h1 {
 
 }
 
+
+
+
 .form-group {
 
  display: flex;
@@ -138,6 +195,9 @@ header h1 {
 
 }
 
+
+
+
 .form-group label {
 
  font-size: 12px;
@@ -145,6 +205,9 @@ header h1 {
  margin-bottom: 8px;
 
 }
+
+
+
 
 input,
 
@@ -164,6 +227,9 @@ select {
 
 }
 
+
+
+
 input:focus,
 
 select:focus {
@@ -174,11 +240,17 @@ select:focus {
 
 }
 
+
+
+
 .search-input {
 
  flex: 1.5;
 
 }
+
+
+
 
 .or-text {
 
@@ -189,6 +261,9 @@ select:focus {
  padding-bottom: 15px;
 
 }
+
+
+
 
 button {
 
@@ -208,11 +283,17 @@ button {
 
 }
 
+
+
+
 button:hover {
 
  background-color: #555;
 
 }
+
+
+
 
 button:focus-visible,
 
@@ -224,6 +305,9 @@ a:focus-visible {
 
 }
 
+
+
+
 #searchMessage {
 
  font-size: 13px;
@@ -232,7 +316,14 @@ a:focus-visible {
 
 }
 
+
+
+
+
 /* ARTIST INFORMATION */
+
+
+
 
 .artist-section {
 
@@ -248,6 +339,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .section-heading {
 
  display: flex;
@@ -258,6 +352,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .artist-info {
 
  display: flex;
@@ -267,6 +364,9 @@ a:focus-visible {
  margin-top: 15px;
 
 }
+
+
+
 
 .artist-image {
 
@@ -282,6 +382,9 @@ a:focus-visible {
 
  flex-shrink: 0;
 
+
+
+
  display: flex;
 
  justify-content: center;
@@ -290,11 +393,17 @@ a:focus-visible {
 
  text-align: center;
 
+
+
+
  color: #888;
 
  font-size: 13px;
 
 }
+
+
+
 
 .artist-image img {
 
@@ -306,11 +415,17 @@ a:focus-visible {
 
 }
 
+
+
+
 .artist-details {
 
  flex: 1;
 
 }
+
+
+
 
 .artist-details h2 {
 
@@ -320,6 +435,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .artist-tags {
 
  color: #777;
@@ -327,6 +445,9 @@ a:focus-visible {
  font-size: 13px;
 
 }
+
+
+
 
 #artistDescription {
 
@@ -340,19 +461,32 @@ a:focus-visible {
 
 }
 
+
+
+
 #artistLink {
 
  font-size: 13px;
 
 }
 
+
+
+
+
 /* ALBUM SECTION */
+
+
+
 
 .albums-section {
 
  margin-bottom: 50px;
 
 }
+
+
+
 
 .albums-layout {
 
@@ -366,7 +500,14 @@ a:focus-visible {
 
 }
 
+
+
+
+
 /* ALBUM GRID */
+
+
+
 
 .album-grid {
 
@@ -377,6 +518,9 @@ a:focus-visible {
  gap: 18px;
 
 }
+
+
+
 
 .album-card {
 
@@ -400,17 +544,26 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-card:hover {
 
  border-color: #555;
 
 }
 
+
+
+
 .album-card.selected {
 
  border: 2px solid #333;
 
 }
+
+
+
 
 .album-card img {
 
@@ -426,6 +579,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-card h3 {
 
  font-size: 14px;
@@ -433,6 +589,9 @@ a:focus-visible {
  margin: 10px 0 6px;
 
 }
+
+
+
 
 .album-card p {
 
@@ -444,6 +603,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-card span {
 
  font-size: 12px;
@@ -452,13 +614,23 @@ a:focus-visible {
 
 }
 
+
+
+
+
 /* ALBUM DETAILS */
+
+
+
 
 .album-details-container > .section-label {
 
  margin-bottom: 20px;
 
 }
+
+
+
 
 .album-details {
 
@@ -472,6 +644,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-header {
 
  display: flex;
@@ -481,6 +656,9 @@ a:focus-visible {
  margin-bottom: 25px;
 
 }
+
+
+
 
 .album-cover {
 
@@ -494,17 +672,26 @@ a:focus-visible {
 
  flex-shrink: 0;
 
+
+
+
  display: flex;
 
  align-items: center;
 
  justify-content: center;
 
+
+
+
  color: #888;
 
  font-size: 11px;
 
 }
+
+
+
 
 .album-cover img {
 
@@ -516,6 +703,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-header h3 {
 
  font-size: 20px;
@@ -523,6 +713,9 @@ a:focus-visible {
  margin-bottom: 8px;
 
 }
+
+
+
 
 .album-header p {
 
@@ -534,6 +727,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .album-details h4 {
 
  font-size: 15px;
@@ -542,7 +738,14 @@ a:focus-visible {
 
 }
 
+
+
+
+
 /* TRACK TABLE */
+
+
+
 
 .track-table {
 
@@ -553,6 +756,9 @@ a:focus-visible {
  margin-bottom: 20px;
 
 }
+
+
+
 
 .track-table th {
 
@@ -568,6 +774,9 @@ a:focus-visible {
 
 }
 
+
+
+
 .track-table td {
 
  padding: 9px 8px;
@@ -576,11 +785,17 @@ a:focus-visible {
 
 }
 
+
+
+
 .track-table tbody tr:nth-child(odd) {
 
  background-color: #f5f5f5;
 
 }
+
+
+
 
 .track-table th:last-child,
 
@@ -590,15 +805,28 @@ a:focus-visible {
 
 }
 
+
+
+
 #albumLink {
 
  font-size: 12px;
 
 }
 
+
+
+
+
 /* RESPONSIVE DESIGN */
 
+
+
+
 @media (max-width: 900px) {
+
+
+
 
  .albums-layout {
 
@@ -606,21 +834,51 @@ a:focus-visible {
 
  }
 
+
+
+
  .album-grid {
 
  grid-template-columns: repeat(3, 1fr);
 
  }
 
+
+
+
 }
 
+/* Album-art placeholder used when the Cover Art Archive has no image */
+.album-art-placeholder {
+ width: 100%;
+ aspect-ratio: 1;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 10px;
+ background-color: #eaeaea;
+ border-radius: 3px;
+ color: #888;
+ font-size: 12px;
+ text-align: center;
+}
+
+
+
+
 @media (max-width: 600px) {
+
+
+
 
  .container {
 
  padding: 0 15px;
 
  }
+
+
+
 
  .search-row {
 
@@ -630,11 +888,17 @@ a:focus-visible {
 
  }
 
+
+
+
  .form-group {
 
  width: 100%;
 
  }
+
+
+
 
  .or-text {
 
@@ -644,11 +908,17 @@ a:focus-visible {
 
  }
 
+
+
+
  .artist-info {
 
  flex-direction: column;
 
  }
+
+
+
 
  .artist-image {
 
@@ -658,16 +928,25 @@ a:focus-visible {
 
  }
 
+
+
+
  .album-grid {
 
  grid-template-columns: repeat(2, 1fr);
 
  }
 
+
+
+
  button {
 
  width: 100%;
 
  }
+
+
+
 
 }
